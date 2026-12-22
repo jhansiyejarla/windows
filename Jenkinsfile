@@ -6,6 +6,10 @@ pipeline {
     environment {
         APP_NAME = 'sre-lab'
         greetings = 'Building.. ${env.JOB_NAME}'
+        AWS_DEFAULT_REGION = 'ap-south-2'
+        AWS_ACCESS_KEY_ID = credentials('aws-access-key-id')
+        AWS_SECRET_ACCESS_KEY = credentials('aws-secret-access-key')
+        }
     }
     parameters{
         string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
@@ -54,11 +58,7 @@ pipeline {
             }
         }
         stage("environment") {
-            APP_NAME = 'sre-lab'
-            greetings = 'Building.. ${env.JOB_NAME}'
-            AWS_DEFAULT_REGION = 'ap-south-2'
-            AWS_ACCESS_KEY_ID = credentials('aws-access-key-id')
-            AWS_SECRET_ACCESS_KEY = credentials('aws-secret-access-key')
+            
                 
             steps {
                 script {
