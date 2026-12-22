@@ -13,6 +13,14 @@ pipeline {
         booleanParam (name : 'Fail_on_purpose',defaultValue:false,description:'Fail the  build')
     }
     stages {
+        stage('terraform'){
+            steps{
+                sh '''
+                    terraform init
+                    terraform plan
+                '''
+            }
+        }
         stage('Always run'){
             steps{
                 echo "Target is ${params.TARGET}, level is ${params.LEVEL}"
